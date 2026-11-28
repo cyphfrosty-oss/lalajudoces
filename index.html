@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lalaju Doces – Cardápio de Natal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fde7ee;--card:#fff5f8;--ink:#6b1030;--mut:#9a4a62;--pri:#c4375f;--pri2:#8e1238;--line:#f3b9cb;--wa:#1f9d55;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a1019;--card:#3a1824;--ink:#ffdbe6;--mut:#e4a3b8;--pri:#e0597f;--pri2:#ff9db9;--line:#5c2a3d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2a1019;--card:#3a1824;--ink:#ffdbe6;--mut:#e4a3b8;--pri:#e0597f;--pri2:#ff9db9;--line:#5c2a3d}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{text-align:center;padding:20px 8px 8px}
+h1,h2{font-family:"Dancing Script",cursive;margin:0;color:var(--pri2)}
+h1{font-size:2.8rem;line-height:1}
+.sub{font-weight:800;color:var(--mut);margin-top:6px}
+h2{font-size:2rem;margin:26px 0 10px}
+.grid{display:grid;gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center}
+.emo{font-size:2.6rem;width:64px;text-align:center;flex:none}
+.info{flex:1;min-width:0}
+.info b{font-family:"Dancing Script",cursive;font-size:1.4rem;color:var(--pri2);display:block}
+.info small{color:var(--mut)}
+.price{display:inline-block;background:var(--pri);color:#fff;font-weight:800;border-radius:999px;padding:2px 12px;margin-top:4px}
+.qty{display:flex;align-items:center;gap:8px;flex:none}
+.qty button{width:36px;height:36px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:1.3rem;font-weight:800;cursor:pointer}
+.qty span{min-width:20px;text-align:center;font-weight:800}
+.notes{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.notes{grid-template-columns:1fr}}
+.note{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:10px 12px;font-size:.92rem}
+form{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:10px}
+label{font-weight:800;font-size:.9rem;display:grid;gap:4px}
+input,select,textarea{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem}
+.sig{font-size:.9rem;color:var(--mut)}
+.btn{display:block;text-align:center;text-decoration:none;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:800;color:#fff;background:var(--wa);cursor:pointer}
+.btn.ig{background:var(--pri)}
+.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.links{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:12px}
+@media(max-width:560px){.links{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--mut);padding:24px 0 90px;font-size:.9rem}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--wa);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div style="font-size:2rem">🎄🎀</div>
+<h1>Cardápio de Natal</h1>
+<div class="sub">♡ Lalaju Doces ♡</div>
+</header>
+
+<h2>Nossos doces</h2>
+<div class="grid" id="menu"></div>
+
+<h2>Informações</h2>
+<div class="notes">
+<div class="note">💳 Os pedidos só serão confirmados após pagamento de 50% do valor integral.</div>
+<div class="note">📅 Encomendas para o dia 24/12 confirmam até o dia 15/12.</div>
+<div class="note">🚚 Retirada no local ou entrega mediante taxa.</div>
+<div class="note">⚠️ Em caso de desistência, o valor de 50% não será reembolsado.</div>
+</div>
+
+<h2>Fazer pedido</h2>
+<form id="f">
+<div class="tot"><span>Total</span><span id="tot">R$ 0,00</span></div>
+<div class="sig" id="sinal">Sinal de 50%: R$ 0,00</div>
+<div class="row">
+<label>Seu nome<input id="nome" required autocomplete="name"></label>
+<label>Entrega ou retirada?<select id="ent"><option>Retirada no local</option><option>Entrega (com taxa)</option></select></label>
+</div>
+<label>Endereço (se for entrega)<input id="end" autocomplete="street-address"></label>
+
+<label>Observações<textarea id="obs" rows="2"></textarea></label>
+<a class="btn" id="enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido pelo WhatsApp</a>
+<div class="sig">Ao enviar, abrimos o WhatsApp com seu pedido pronto. A confirmação e o pagamento do sinal de 50% são combinados na conversa.</div>
+</form>
+
+<h2>Fale comigo</h2>
+<div class="links">
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">💬 Conversar no WhatsApp</a>
+<a class="btn ig" href="https://instagram.com/lalajudoces" target="_blank" rel="noopener">📷 @lalajudoces</a>
+</div>
+
+<footer>Obrigada por fazer parte dessa história! ♡<br>Imagens ilustrativas</footer>
+</div>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<script>
+const FONE="5521973419581";
+const P=[
+{id:"uva",n:"Bombom de uva",d:"2L (serve aproximadamente 10 pessoas)",p:100,e:"🍇"},
+{id:"mor",n:"Bombom de morango",d:"2L (serve aproximadamente 10 pessoas)",p:100,e:"🍓"},
+{id:"lim",n:"Torta de limão",d:"2L (serve aproximadamente 10 pessoas)",p:90,e:"🍋"},
+{id:"rab",n:"Rabanada recheada",d:"Unidade · sabores a consulta",p:10,e:"🍞"}];
+const q={};P.forEach(x=>q[x.id]=0);
+const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
+const m=document.getElementById("menu");
+P.forEach(x=>{const c=document.createElement("div");c.className="card";
+c.innerHTML=`<div class="emo">${x.e}</div><div class="info"><b>${x.n}</b><small>${x.d}</small><br><span class="price">${brl(x.p)}</span></div><div class="qty"><button type="button" aria-label="Menos" data-i="${x.id}" data-d="-1">−</button><span id="q-${x.id}">0</span><button type="button" aria-label="Mais" data-i="${x.id}" data-d="1">+</button></div>`;
+m.appendChild(c)});
+m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+q[b.dataset.i]=Math.max(0,q[b.dataset.i]+ +b.dataset.d);upd()});
+function total(){return P.reduce((s,x)=>s+x.p*q[x.id],0)}
+function upd(){P.forEach(x=>document.getElementById("q-"+x.id).textContent=q[x.id]);
+const t=total();tot.textContent=brl(t);sinal.textContent="Sinal de 50%: "+brl(t/2);enviar.setAttribute("aria-disabled",t===0?"true":"false");link()}
+const hello=encodeURIComponent("Olá! Vim pelo site da Lalaju Doces e gostaria de tirar uma dúvida.");
+wa.href=fab.href=`https://wa.me/${FONE}?text=${hello}`;
+function link(){
+const it=P.filter(x=>q[x.id]).map(x=>`• ${q[x.id]}x ${x.n} – ${brl(x.p*q[x.id])}`).join("\n");
+let t=`Olá! Quero fazer uma encomenda de Natal 🎄\n\n*Nome:* ${nome.value}\n\n*Pedido:*\n${it}\n\n*Total:* ${brl(total())}\n*Sinal (50%):* ${brl(total()/2)}\n*Modo:* ${ent.value}`;
+if(end.value)t+=`\n*Endereço:* ${end.value}`;
+
+if(obs.value)t+=`\n*Obs:* ${obs.value}`;
+enviar.href=`https://wa.me/${FONE}?text=${encodeURIComponent(t)}`}
+f.addEventListener("input",link);
+f.addEventListener("submit",e=>e.preventDefault());
+enviar.addEventListener("click",e=>{if(total()===0){e.preventDefault();alert("Escolha pelo menos um item.");return}if(!nome.value.trim()){e.preventDefault();alert("Digite seu nome.");nome.focus()}});
+</script>
+</body>
+</html>
